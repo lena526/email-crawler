@@ -1,0 +1,69 @@
+==================== 邮件爬虫系统运行指南 ====================
+
+【1. 启动后端服务】
+cd E:\Dddd\python\typescript\email-crawler
+npm run server
+
+【2. 启动前端】
+cd E:\Dddd\python\typescript\email-crawler\client
+npm install
+npm run dev
+访问: http://localhost:5173
+
+【3. 运行爬虫】
+
+基本命令:
+npm run crawler                    # 默认爬取10封，增量模式
+
+可选参数:
+npm run crawler -- --limit=20      # 指定爬取数量（如20封）
+npm run crawler -- --all           # 爬取全部邮件
+npm run crawler -- --no-incremental # 关闭增量模式，强制重新保存
+
+组合使用:
+npm run crawler -- --limit=30      # 爬取30封新邮件
+npm run crawler -- --limit=20 --no-incremental  # 爬取20封，全部保存
+
+【4. 功能说明】
+
+邮件爬取:
+- 自动登录QQ邮箱（首次需手动扫码/输入密码）
+- 支持新版QQ邮箱（Vue SPA）
+- 增量模式：自动跳过已存在的邮件
+- 判断依据：主题 + 发件人 + 日期 相同则视为已存在
+
+图片处理:
+- 自动截图保存邮件中的图片
+- 保存位置: uploads/images/
+
+附件处理:
+- 自动检测邮件附件（PDF、ZIP、DOC等）
+- 自动下载附件到本地
+- 保存位置: uploads/attachments/
+- 支持的格式: pdf, zip, rar, 7z, doc, docx, xls, xlsx, ppt, pptx, txt, csv
+
+前端功能:
+- 邮件列表：查看所有爬取的邮件
+- 邮件详情：查看邮件内容、图片、附件
+- 附件下载：点击下载按钮下载附件
+- 全文搜索：支持中文搜索邮件主题、内容、发件人
+- 邮件编辑：修改邮件信息
+- 邮件删除：删除邮件记录
+
+【5. 目录结构】
+
+uploads/
+├── images/           # 邮件图片
+├── attachments/      # 邮件附件
+├── debug_screenshot.png      # 邮件列表截图（调试用）
+└── debug_detail_page.png     # 邮件详情截图（调试用）
+
+【6. 常见问题】
+
+端口被占用:
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+前端无法访问API:
+- 确保后端服务已启动 (npm run server)
+- 检查端口3000是否正常运行
